@@ -1,0 +1,1 @@
+const t={speak:"बोला",reports:"माझ्या तक्रारी",near:"जवळपास",more:"अधिक"},s="सुरू करण्यासाठी दाबा",n="बोलण्यासाठी दाबा",o="थांबवण्यासाठी दाबा",c="पाठवा",e="पुष्टी करा आणि जतन करा",r="बदला",a={nav:t,start:s,mic:n,stop:o,send:c,confirm:e,edit:r};export{e as confirm,a as default,r as edit,n as mic,t as nav,c as send,s as start,o as stop};

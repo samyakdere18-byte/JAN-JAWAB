@@ -1,0 +1,10 @@
+import express from 'express'; import cors from 'cors'; import helmet from 'helmet'; import mongoSanitize from 'express-mongo-sanitize'; import rateLimit from 'express-rate-limit';
+import { optionalAuth } from './auth.js'; import auth from './routes/auth.js'; import voice from './routes/voice.js'; import complaints from './routes/complaints.js';
+import projects from './routes/projects.js'; import community from './routes/community.js'; import data from './routes/data.js';
+export const app = express();
+app.disable('x-powered-by'); app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(cors({ origin:process.env.CLIENT_ORIGIN || true, methods: ['GET', 'POST', 'PATCH'], allowedHeaders: ['Content-Type', 'Authorization'] }));
+app.use(express.json({ limit:'1mb' })); app.use(mongoSanitize({ replaceWith: '_' })); app.use(optionalAuth);
+app.use('/api/voice', rateLimit({ windowMs:60e3, limit:60, standardHeaders: 'draft-7', legacyHeaders: false })); app.use('/api/auth', rateLimit({ windowMs:60e3, limit:20, standardHeaders: 'draft-7', legacyHeaders: false }));
+app.use('/api/auth', auth); app.use('/api/voice', voice); app.use('/api/complaints', complaints); app.use('/api/projects', projects); app.use('/api', community); app.use('/api', data);
+app.use((err, _q, res, _n) => { if (!err.status) console.error(err); res.status(err.status || 500).json({ error: err.status ? err.message : 'Something went wrong. Please try again.' }); });

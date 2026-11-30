@@ -1,0 +1,1 @@
+const t={speak:"बोलें",reports:"मेरी शिकायतें",near:"आस-पास",more:"और"},s="शुरू करने के लिए दबाएँ",n="बोलने के लिए दबाएँ",o="रोकने के लिए दबाएँ",c="भेजें",e="पुष्टि करें और सहेजें",r="बदलें",a={nav:t,start:s,mic:n,stop:o,send:c,confirm:e,edit:r};export{e as confirm,a as default,r as edit,n as mic,t as nav,c as send,s as start,o as stop};
